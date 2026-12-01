@@ -1,4 +1,5 @@
 "$schema" = 'https://starship.rs/config-schema.json'
+command_timeout = 200
 
 format = """
 [](red)\
@@ -108,12 +109,12 @@ format = '[[ $symbol( $version) ](fg:crust bg:green)]($style)'
 [rust]
 symbol = ""
 style = "bg:green"
-format = '[[ $symbol( $version) ](fg:crust bg:green)]($style)'
+format = '[[ $symbol ](fg:crust bg:green)]($style)'
 
 [golang]
 symbol = ""
 style = "bg:green"
-format = '[[ $symbol( $version) ](fg:crust bg:green)]($style)'
+format = '[[ $symbol ](fg:crust bg:green)]($style)'
 
 [php]
 symbol = ""

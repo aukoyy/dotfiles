@@ -42,3 +42,5 @@ autoload -Uz compinit
 
 autoload -U +X bashcompinit && bashcompinit
 complete -o nospace -C /Users/aukoyy/.config/tfenv/versions/1.9.8/terraform terraform
+
+(( $+commands[logcli] )) && eval "$(logcli --completion-script-zsh)"
