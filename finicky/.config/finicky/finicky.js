@@ -1,22 +1,9 @@
 // Documentation: https://github.com/johnste/finicky
-const browsers = {
-  "org.mozilla.firefox": "Firefox",
-  "com.google.Chrome": "Google Chrome",
-};
+const personal = { name: "Google Chrome", profile: "Øyvind" }; // oyvind.auk@gmail.com
+const work = { name: "Google Chrome", profile: "Flowcase" }; // oyvind@flowcase.com
 
 export default {
-  // Finicky can't see which browser was used last, so approximate it:
-  // the browser the link came from, else the only running browser, else Chrome
-  defaultBrowser: (url, { opener }) => {
-    if (opener && browsers[opener.bundleId]) {
-      return browsers[opener.bundleId];
-    }
-    const running = Object.keys(browsers).filter((id) => finicky.isAppRunning(id));
-    if (running.length === 1) {
-      return browsers[running[0]];
-    }
-    return "Google Chrome";
-  },
+  defaultBrowser: work,
   handlers: [
     {
       // Personal sites
@@ -38,9 +25,13 @@ export default {
         "*.sunsama.com/*",
         "*.meetup.com/*",
         "*.bulder.com/*",
+        "linkedin.com/*",
+        "*.linkedin.com/*",
+        "lnkd.in/*",
+        "finn.no/*",
         "*.finn.no/*",
       ],
-      browser: "Firefox",
+      browser: personal,
     },
     {
       // Work sites (all GitHub except github.com/aukoyy, matched above)
@@ -58,7 +49,7 @@ export default {
         "tripletex.no/*",
         "*.tripletex.no/*",
       ],
-      browser: "Google Chrome",
+      browser: work,
     },
   ],
 };
